@@ -366,6 +366,9 @@ class Handler(BaseHTTPRequestHandler):
             body = ("Перейти: %s" % loc).encode("utf-8")
             return self.send(302, "text/plain; charset=utf-8", body, {"Location": loc})
 
+        if path == "/health":
+            return self.send(200, "text/plain", b"ok")
+
         if path == "/favicon.ico":
             return self.send(404, "text/plain", b"")
 

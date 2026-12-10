@@ -13,6 +13,24 @@
 2. Впишите ключ в `start.bat` или задайте командой `set GEMINI_API_KEY=...`, затем запустите `python server.py`.
 3. На телефоне откройте `http://<IP-компьютера>:8080/`
 
+## Запуск в Docker
+
+```sh
+cp .env.example .env      # впишите GEMINI_API_KEY (и WAP_PASSWORD)
+docker compose up -d --build
+```
+
+Или без compose:
+
+```sh
+docker build -t wap-gemini .
+docker run -d --name wap-gemini -p 8080:8080 -e GEMINI_API_KEY=ваш_ключ -e WAP_PASSWORD=1234 --restart unless-stopped wap-gemini
+```
+
+Проверка: `http://localhost:8080/health` → `ok`.
+
+## Настройки
+
 | Переменная | По умолчанию | Описание |
 |---|---|---|
 | `GEMINI_API_KEY` | — | Ключ API (обязательно) |
@@ -31,4 +49,4 @@
 - Markdown из ответов удаляется, модель просят отвечать кратко и обычным текстом
 
 ## Адреса
-`/` — новая сессия → `/c` чат · `/send` отправка (POST) · `/h` история · `/m?i=N` одно сообщение · `/new` очистить чат · `/login` вход
+`/` — новая сессия → `/c` чат · `/send` отправка (POST) · `/h` история · `/m?i=N` одно сообщение · `/new` очистить чат · `/login` вход · `/health` проверка состояния

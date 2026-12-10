@@ -1,0 +1,12 @@
+services:
+  wap-gemini:
+    build: .
+    image: wap-gemini:latest
+    container_name: wap-gemini
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    env_file:
+      - .env
+    environment:
+      PORT: "8080"
